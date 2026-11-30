@@ -7,59 +7,61 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
     .scrollbar-thin::-webkit-scrollbar-track { background: #f1f5f9; }
     .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased">
+<body class="bg-slate-100 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
 
   <!-- LOGIN SCREEN -->
-  <div id="loginScreen" class="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
-      <div class="bg-gradient-to-r from-blue-700 to-blue-600 px-6 py-6 text-white flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center font-extrabold text-lg tracking-tight border border-white/20">
-          HB
-        </div>
-        <div>
-          <h1 class="text-xl font-extrabold tracking-tight">HOTLINE BPO</h1>
-          <p class="text-xs text-blue-100 font-medium">Cloud Lead Operations & Routing Portal</p>
+  <div id="loginScreen" class="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white/95 backdrop-blur rounded-3xl shadow-2xl overflow-hidden border border-slate-200/80">
+      <div class="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 px-7 py-6 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center font-extrabold text-lg tracking-tight border border-white/25 shadow-inner">
+            HB
+          </div>
+          <div>
+            <h1 class="text-xl font-extrabold tracking-tight">HOTLINE BPO</h1>
+            <p class="text-xs text-blue-100 font-medium">Cloud Lead Operations & Routing Portal</p>
+          </div>
         </div>
       </div>
 
-      <form id="loginForm" class="p-6 space-y-5">
-        <div class="flex items-center justify-between">
-          <span class="text-sm font-semibold text-slate-700">Sign in to workspace</span>
-          <span id="loginCloudBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-            Checking Cloud...
+      <form id="loginForm" class="p-7 space-y-5">
+        <div class="flex items-center justify-between gap-2 bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200/70">
+          <span class="text-xs font-bold text-slate-600">Workspace Status</span>
+          <span id="loginCloudBadge" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span id="loginCloudBadgeText">Session Memory</span>
           </span>
         </div>
 
-        <div id="loginError" class="hidden text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3.5 py-2.5"></div>
+        <div id="loginError" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5"></div>
 
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address</label>
           <input id="loginEmail" type="email" required placeholder="Enter your work email"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600" />
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition" />
         </div>
 
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
           <div class="relative">
             <input id="loginPassword" type="password" required placeholder="Enter your password"
-              class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600" />
-            <button type="button" id="togglePwdBtn" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-semibold">
+              class="w-full px-4 py-2.5 pr-14 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition" />
+            <button type="button" id="togglePwdBtn" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 text-xs font-bold">
               Show
             </button>
           </div>
         </div>
 
         <button type="submit"
-          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 rounded-xl shadow-md shadow-blue-600/20 transition">
+          class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm py-3 rounded-xl shadow-lg shadow-blue-600/25 transition">
           Sign In to CRM →
         </button>
       </form>
@@ -70,10 +72,10 @@
   <div id="appShell" class="hidden min-h-screen flex flex-col lg:flex-row">
 
     <!-- SIDEBAR -->
-    <aside class="w-full lg:w-64 bg-slate-900 text-slate-200 flex-shrink-0 flex flex-col justify-between">
+    <aside class="w-full lg:w-64 bg-slate-950 text-slate-200 flex-shrink-0 flex flex-col justify-between border-r border-slate-800/80">
       <div>
-        <div class="px-5 py-5 border-b border-slate-800 flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-extrabold text-white text-base shadow">
+        <div class="px-5 py-5 border-b border-slate-800/80 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-extrabold text-white text-base shadow-md shadow-blue-600/20">
             HB
           </div>
           <div>
@@ -82,24 +84,22 @@
           </div>
         </div>
 
-        <nav id="sidebarNav" class="p-3 space-y-1">
-          <!-- Navigation buttons injected by JS -->
-        </nav>
+        <nav id="sidebarNav" class="p-3 space-y-1"></nav>
       </div>
 
-      <div class="p-4 border-t border-slate-800 space-y-3">
-        <div class="bg-slate-800/80 rounded-xl p-3">
+      <div class="p-4 border-t border-slate-800/80 space-y-3">
+        <div class="bg-slate-900 rounded-2xl p-3.5 border border-slate-800">
           <div class="flex items-center justify-between">
-            <span id="currentUserRoleBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-600 text-white">ADMIN</span>
-            <span id="syncDotLabel" class="text-[11px] text-emerald-400 font-semibold flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live
+            <span id="currentUserRoleBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-600 text-white">ADMIN</span>
+            <span id="syncDotLabel" class="text-[11px] text-amber-400 font-semibold flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Session
             </span>
           </div>
-          <div id="currentUserEmail" class="text-xs text-slate-300 font-medium mt-1.5 truncate">admin@hotlinebpo.com</div>
+          <div id="currentUserEmail" class="text-xs text-slate-300 font-medium mt-2 truncate">admin@hotlinebpo.com</div>
         </div>
 
         <button id="logoutBtn"
-          class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-rose-600/90 text-slate-200 hover:text-white text-xs font-semibold transition">
+          class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-rose-600 text-slate-300 hover:text-white border border-slate-800 hover:border-rose-600 text-xs font-bold transition">
           Sign Out
         </button>
       </div>
@@ -107,122 +107,136 @@
 
     <!-- CONTENT AREA -->
     <div class="flex-1 flex flex-col min-w-0">
-      <!-- TOP HEADER -->
-      <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <header class="bg-white/90 backdrop-blur border-b border-slate-200/80 px-6 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-20">
         <div>
-          <h2 id="pageTitle" class="text-lg font-extrabold text-slate-900">1 — Create Lead</h2>
-          <p id="pageSubtitle" class="text-xs text-slate-500">Submit new customer intake and route to an active buyer</p>
+          <h2 id="pageTitle" class="text-lg font-extrabold text-slate-900 tracking-tight">1 — Create Lead</h2>
+          <p id="pageSubtitle" class="text-xs text-slate-500 font-medium">Submit new customer intake and route to a selected buyer</p>
         </div>
 
         <div class="flex items-center gap-3">
-          <span id="headerCloudStatus" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+          <span id="headerCloudStatus" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
             <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-            Session Memory
+            <span id="headerCloudStatusText">Session Memory</span>
           </span>
           <button id="exportCsvBtn"
-            class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+            class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition">
             Export CSV
           </button>
         </div>
       </header>
 
-      <!-- TOAST NOTIFICATION -->
-      <div id="toastBanner" class="hidden mx-6 mt-4 px-4 py-3 rounded-xl text-xs font-semibold border"></div>
+      <div id="toastBanner" class="hidden mx-6 mt-4 px-4 py-3 rounded-xl text-xs font-semibold border shadow-sm"></div>
 
-      <!-- DYNAMIC VIEW CONTAINER -->
-      <main id="mainContent" class="p-6 flex-1 overflow-y-auto"></main>
+      <main id="mainContent" class="p-6 flex-1 overflow-y-auto scrollbar-thin"></main>
     </div>
   </div>
 
   <!-- EDIT / OVERRIDE MODAL -->
   <div id="editModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-        <h3 class="font-extrabold text-slate-900 text-base">Edit Lead & Status</h3>
-        <button id="closeModalBtn" class="text-slate-400 hover:text-slate-700 font-bold text-lg">×</button>
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+        <div>
+          <h3 class="font-extrabold text-slate-900 text-base">Edit Lead, Routing & Override</h3>
+          <p class="text-[11px] text-slate-500">Update customer details, disposition status, and buyer assignment</p>
+        </div>
+        <button id="closeModalBtn" class="w-8 h-8 rounded-lg hover:bg-slate-200/70 flex items-center justify-center text-slate-500 hover:text-slate-800 font-bold text-lg">×</button>
       </div>
       <form id="editLeadForm" class="p-6 space-y-4">
         <input type="hidden" id="editLeadId" />
+        <div id="editDupAlert" class="hidden text-xs font-semibold px-3.5 py-2.5 rounded-xl border"></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">First Name *</label>
-            <input id="editFirstName" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">First Name *</label>
+            <input id="editFirstName" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Last Name *</label>
-            <input id="editLastName" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Last Name *</label>
+            <input id="editLastName" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Phone Number *</label>
-            <input id="editPhone" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Agent Name *</label>
+            <input id="editAgentName" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Date of Birth</label>
-            <input id="editDob" type="date" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
+            <input id="editPhone" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Email Address</label>
-            <input id="editEmail" type="email" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Date of Birth</label>
+            <input id="editDob" type="date" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Buyer *</label>
-            <select id="editBuyer" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></select>
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-600 mb-1">Street Address</label>
-            <input id="editAddress" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+            <input id="editEmail" type="email" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">City</label>
-            <input id="editCity" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">State</label>
-              <input id="editState" maxlength="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm uppercase" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Zip Code</label>
-              <input id="editZip" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-            </div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Buyer *</label>
+            <select id="editBuyer" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Status</label>
-            <select id="editStatus" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+            <select id="editStatus" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
               <option value="Pending">Pending</option>
               <option value="Quoted">Quoted</option>
               <option value="Rejected">Rejected</option>
             </select>
           </div>
-          <div id="adminOverrideBox" class="hidden flex items-center gap-2 pt-5">
-            <input id="editAdminOverride" type="checkbox" class="w-4 h-4 rounded text-blue-600" />
-            <label for="editAdminOverride" class="text-xs font-bold text-indigo-700">Admin Override Lock</label>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Street Address</label>
+            <input id="editAddress" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">City</label>
+            <input id="editCity" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">State</label>
+              <input id="editState" maxlength="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm uppercase" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Zip Code</label>
+              <input id="editZip" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
           </div>
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-600 mb-1">Comments / Disposition Notes</label>
-            <textarea id="editComments" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Comments / Disposition Notes</label>
+            <textarea id="editComments" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+
+          <!-- ADMIN OVERRIDE PANEL -->
+          <div id="adminOverridePanel" class="hidden sm:col-span-2 bg-indigo-50/80 border border-indigo-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="editAdminOverride" class="flex items-center gap-2 text-xs font-extrabold text-indigo-900 cursor-pointer">
+                <input id="editAdminOverride" type="checkbox" class="w-4 h-4 rounded text-indigo-600" />
+                <span>Admin Override Lock (Allows agent edit even when Rejected)</span>
+              </label>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-indigo-600 text-white">Admin Only</span>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-indigo-900 mb-1">Admin Override Comments</label>
+              <textarea id="editAdminOverrideComment" rows="2" placeholder="Explain override approval, QA review, or buyer exception..."
+                class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs"></textarea>
+            </div>
           </div>
         </div>
         <div class="flex justify-end gap-3 pt-2">
-          <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Save Changes</button>
+          <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm">Save Changes</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- PASTE YOUR 2 SUPABASE VALUES BELOW (LEAVE EVERYTHING ELSE UNTOUCHED)  -->
-  <!-- ===================================================================== -->
+  <!-- DIRECT SUPABASE CREDENTIALS -->
   <script>
     window.supabaseConfig = {
-      url:https://qnlsxvplqglhmavsacxz.supabase.co/rest/v1/
-      anonKey:sb_publishable__FwMMRFLkC9hVWJwVBMk-Q_eQAL8zlj
+      url: "https://qnlsxvplqglhmavsacxz.supabase.co",
+      anonKey: "sb_publishable__FwMMRFLkC9hVWJwVBMk-Q_eQAL8zlj"
     };
   </script>
 
   <script>
-    // ---------- DEFAULT SEED STATE ----------
     const DEFAULT_STATE = {
       credentials: {
         adminEmail: "admin@hotlinebpo.com",
@@ -240,6 +254,7 @@
           id: "L-1001",
           firstName: "Marcus",
           lastName: "Bennett",
+          agentName: "Zeeshan Ali",
           phone: "5125550148",
           dob: "1984-05-14",
           email: "m.bennett@example.com",
@@ -252,12 +267,14 @@
           comments: "2 vehicles bundled, clean driving record.",
           createdBy: "agent@hotlinebpo.com",
           createdAt: "2026-11-28 19:20",
-          adminOverride: false
+          adminOverride: false,
+          adminOverrideComment: ""
         },
         {
           id: "L-1002",
           firstName: "Sandra",
           lastName: "Kowalski",
+          agentName: "Hina Tariq",
           phone: "3125550192",
           dob: "1976-09-22",
           email: "skowalski@example.com",
@@ -270,12 +287,14 @@
           comments: "Hail damage inspection requested.",
           createdBy: "agent@hotlinebpo.com",
           createdAt: "2026-11-29 21:05",
-          adminOverride: false
+          adminOverride: false,
+          adminOverrideComment: ""
         },
         {
           id: "L-1003",
           firstName: "Harold",
           lastName: "Jenkins",
+          agentName: "Bilal Mahmood",
           phone: "4045550177",
           dob: "1957-02-11",
           email: "hjenkins57@example.com",
@@ -288,14 +307,14 @@
           comments: "Outside target zip code.",
           createdBy: "agent@hotlinebpo.com",
           createdAt: "2026-11-30 18:40",
-          adminOverride: false
+          adminOverride: false,
+          adminOverrideComment: ""
         }
       ]
     };
 
-    // ---------- APP STATE & CLOUD ENGINE ----------
     let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-    let currentUser = null; // { email, role: 'admin' | 'agent' }
+    let currentUser = null;
     let activeTab = "create";
     let searchQuery = "";
     let buyerFilter = "ALL";
@@ -303,7 +322,7 @@
     let isCloudConnected = false;
 
     const NAV_ITEMS = [
-      { id: "create", label: "1 — Create Lead", subtitle: "Submit new customer intake and route to an active buyer" },
+      { id: "create", label: "1 — Create Lead", subtitle: "Submit customer intake with agent attribution and buyer routing" },
       { id: "dashboard", label: "2 — Dashboard", subtitle: "Live operational overview across campaigns and buyers" },
       { id: "reports", label: "3 — Reports", subtitle: "Performance breakdown by buyer, agent, and disposition" },
       { id: "all", label: "4 — All Leads", subtitle: "Complete searchable database of all routed leads" },
@@ -311,69 +330,102 @@
       { id: "rejected", label: "6 — Rejected Leads", subtitle: "Disqualified leads & Admin override queue" },
       { id: "pending", label: "7 — Pending Leads", subtitle: "Leads awaiting buyer disposition updates" },
       { id: "buyers", label: "Buyers Section", subtitle: "Manage active buyers, verticals, and routing status" },
-      { id: "settings", label: "Users & Settings", subtitle: "Admin credentials and cloud/session backup controls", adminOnly: true }
+      { id: "settings", label: "Users & Settings", subtitle: "Admin credentials and JSON backup/restore", adminOnly: true }
     ];
 
     function normalizePhone(raw) {
       return String(raw || "").replace(/\D/g, "");
     }
 
+    function evaluateSelectiveBuyerDuplicates(rawPhone, selectedBuyers, ignoreLeadId = null) {
+      const clean = normalizePhone(rawPhone);
+      const chosen = Array.isArray(selectedBuyers) ? selectedBuyers : (selectedBuyers ? [selectedBuyers] : []);
+      if (!clean || clean.length < 7) {
+        return { blockedBuyers: [], otherBuyerMatches: [] };
+      }
+      const matches = appState.leads.filter(
+        l => l.id !== ignoreLeadId && normalizePhone(l.phone) === clean
+      );
+      const blockedBuyers = chosen
+        .map(buyerName => {
+          const hit = matches.find(m => m.buyer === buyerName);
+          return hit ? { buyer: buyerName, lead: hit } : null;
+        })
+        .filter(Boolean);
+
+      const otherBuyerMatches = matches.filter(m => !chosen.includes(m.buyer));
+      return { blockedBuyers, otherBuyerMatches };
+    }
+
     function setCloudStatusUI(connected, labelText) {
       isCloudConnected = connected;
       const loginBadge = document.getElementById("loginCloudBadge");
-      const headerBadge = document.getElementById("headerCloudStatus");
+      const loginText = document.getElementById("loginCloudBadgeText");
+      const headerStatus = document.getElementById("headerCloudStatus");
+      const headerText = document.getElementById("headerCloudStatusText");
       const syncDot = document.getElementById("syncDotLabel");
 
       if (connected) {
-        loginBadge.className = "inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200";
-        loginBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> ${labelText || "Supabase Cloud Ready"}`;
-        headerBadge.className = "inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200";
-        headerBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Live Cloud Sync`;
+        loginBadge.className = "inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200";
+        loginBadge.querySelector("span").className = "w-2 h-2 rounded-full bg-emerald-500";
+        loginText.textContent = labelText || "Supabase Cloud Ready";
+
+        headerStatus.className = "inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200";
+        headerStatus.querySelector("span").className = "w-2 h-2 rounded-full bg-emerald-500";
+        headerText.textContent = "Live Cloud Sync";
+
+        syncDot.className = "text-[11px] text-emerald-400 font-semibold flex items-center gap-1";
         syncDot.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Cloud`;
       } else {
-        loginBadge.className = "inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200";
-        loginBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> ${labelText || "Session Memory"}`;
-        headerBadge.className = "inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200";
-        headerBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Session Memory`;
+        loginBadge.className = "inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200";
+        loginBadge.querySelector("span").className = "w-2 h-2 rounded-full bg-amber-500";
+        loginText.textContent = labelText || "Session Memory";
+
+        headerStatus.className = "inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200";
+        headerStatus.querySelector("span").className = "w-2 h-2 rounded-full bg-amber-500";
+        headerText.textContent = "Session Memory";
+
+        syncDot.className = "text-[11px] text-amber-400 font-semibold flex items-center gap-1";
         syncDot.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Session`;
       }
     }
 
     async function initSupabaseCloud() {
       const cfg = window.supabaseConfig || {};
-      const hasValidUrl = cfg.url && cfg.url.startsWith("https://") && !cfg.url.includes("PASTE_YOUR");
-      const hasValidKey = cfg.anonKey && cfg.anonKey.length > 20 && !cfg.anonKey.includes("PASTE_YOUR");
-
-      if (!hasValidUrl || !hasValidKey || !window.supabase) {
+      if (!cfg.url || !cfg.anonKey || typeof window.supabase === "undefined") {
         setCloudStatusUI(false, "Session Memory");
         return;
       }
 
+      setCloudStatusUI(false, "Syncing...");
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+
       try {
-        supabaseClient = window.supabase.createClient(cfg.url.trim(), cfg.anonKey.trim());
+        const res = await fetch(`${cfg.url}/rest/v1/crm_state?id=eq.main&select=payload`, {
+          headers: {
+            apikey: cfg.anonKey,
+            Authorization: `Bearer ${cfg.anonKey}`
+          },
+          signal: controller.signal
+        });
+        clearTimeout(timer);
 
-        const timeoutPromise = new Promise((_, reject) =>
-          setTimeout(() => reject(new Error("Cloud timeout")), 5000)
-        );
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
 
-        const fetchPromise = supabaseClient
-          .from("crm_state")
-          .select("payload")
-          .eq("id", "main")
-          .maybeSingle();
+        const rows = await res.json();
+        supabaseClient = window.supabase.createClient(cfg.url, cfg.anonKey);
 
-        const { data, error } = await Promise.race([fetchPromise, timeoutPromise]);
-
-        if (error) throw error;
-
-        if (data && data.payload) {
+        if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+          const p = rows[0].payload;
           appState = {
-            credentials: data.payload.credentials || DEFAULT_STATE.credentials,
-            buyers: Array.isArray(data.payload.buyers) ? data.payload.buyers : DEFAULT_STATE.buyers,
-            leads: Array.isArray(data.payload.leads) ? data.payload.leads : DEFAULT_STATE.leads
+            credentials: p.credentials || DEFAULT_STATE.credentials,
+            buyers: Array.isArray(p.buyers) ? p.buyers : DEFAULT_STATE.buyers,
+            leads: Array.isArray(p.leads) ? p.leads : DEFAULT_STATE.leads
           };
         } else {
-          // Initialize cloud row with default state on first run
           await supabaseClient.from("crm_state").upsert({
             id: "main",
             payload: appState,
@@ -381,7 +433,6 @@
           });
         }
 
-        // Subscribe to real-time changes across all computers & phones
         supabaseClient
           .channel("crm_state_realtime")
           .on(
@@ -398,7 +449,8 @@
 
         setCloudStatusUI(true, "Supabase Cloud Ready");
       } catch (err) {
-        console.warn("Falling back to Session Memory:", err.message);
+        clearTimeout(timer);
+        console.warn("Using Session Memory:", err.message);
         setCloudStatusUI(false, "Session Memory");
       }
     }
@@ -413,7 +465,7 @@
         });
         if (error) throw error;
       } catch (err) {
-        showToast("Cloud sync warning: saved in current session (" + err.message + ")", "amber");
+        showToast("Saved in current session; cloud sync warning: " + err.message, "amber");
       }
     }
 
@@ -424,11 +476,11 @@
         rose: "bg-rose-50 text-rose-800 border-rose-200",
         amber: "bg-amber-50 text-amber-800 border-amber-200"
       };
-      el.className = `mx-6 mt-4 px-4 py-3 rounded-xl text-xs font-semibold border ${styles[tone] || styles.emerald}`;
+      el.className = `mx-6 mt-4 px-4 py-3 rounded-xl text-xs font-semibold border shadow-sm ${styles[tone] || styles.emerald}`;
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 4000);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 4500);
     }
 
     // ---------- AUTHENTICATION ----------
@@ -449,14 +501,14 @@
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
       const pass = document.getElementById("loginPassword").value;
       const errBox = document.getElementById("loginError");
-      const creds = appState.credentials;
+      const creds = appState.credentials || DEFAULT_STATE.credentials;
 
       if (email === creds.adminEmail.toLowerCase() && pass === creds.adminPass) {
         currentUser = { email: creds.adminEmail, role: "admin" };
       } else if (email === creds.agentEmail.toLowerCase() && pass === creds.agentPass) {
         currentUser = { email: creds.agentEmail, role: "agent" };
       } else {
-        errBox.textContent = "Invalid work email or password. Please verify your credentials.";
+        errBox.textContent = "Invalid work email or password. Use admin@hotlinebpo.com / Admin@123 or agent@hotlinebpo.com / Agent@123.";
         errBox.classList.remove("hidden");
         return;
       }
@@ -481,8 +533,8 @@
 
       document.getElementById("currentUserRoleBadge").textContent = isAdmin ? "ADMIN" : "AGENT";
       document.getElementById("currentUserRoleBadge").className = isAdmin
-        ? "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-600 text-white"
-        : "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-600 text-white";
+        ? "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-600 text-white"
+        : "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-600 text-white";
       document.getElementById("currentUserEmail").textContent = currentUser.email;
 
       const nav = document.getElementById("sidebarNav");
@@ -491,8 +543,8 @@
         const btn = document.createElement("button");
         const active = activeTab === item.id;
         btn.className = active
-          ? "w-full text-left px-3.5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold shadow-sm transition"
-          : "w-full text-left px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white text-xs font-semibold transition";
+          ? "w-full text-left px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition"
+          : "w-full text-left px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white text-xs font-semibold transition";
         btn.textContent = item.label;
         btn.onclick = () => {
           activeTab = item.id;
@@ -517,97 +569,193 @@
       else if (activeTab === "settings" && isAdmin) renderSettingsSection(main);
     }
 
-    // 1 — CREATE LEAD
+    // 1 — CREATE LEAD (SELECTABLE BUYER LIST + STYLED DUP CHECK)
     function renderCreateLead(container) {
       const activeBuyers = appState.buyers.filter(b => b.active);
+      const defaultAgentName = currentUser.email.split("@")[0].replace(/[._]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+
       container.innerHTML = `
-        <div class="max-w-3xl bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-          <form id="createLeadForm" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">First Name *</label>
-                <input id="cFirstName" required placeholder="e.g. John" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Last Name *</label>
-                <input id="cLastName" required placeholder="e.g. Miller" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
-                <input id="cPhone" required placeholder="10-digit US phone" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Date of Birth *</label>
-                <input id="cDob" type="date" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
-                <input id="cEmail" type="email" placeholder="customer@email.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Select Buyer *</label>
-                <select id="cBuyer" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                  ${activeBuyers.map(b => `<option value="${b.name}">${b.name} (${b.vertical})</option>`).join("")}
-                </select>
-              </div>
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-bold text-slate-700 mb-1">Street Address *</label>
-                <input id="cAddress" required placeholder="123 Main Street" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">City *</label>
-                <input id="cCity" required placeholder="Dallas" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-              </div>
-              <div class="grid grid-cols-2 gap-3">
+        <div class="max-w-3xl bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+          <div class="px-6 sm:px-7 py-4 bg-gradient-to-r from-slate-50 via-blue-50/50 to-indigo-50/40 border-b border-slate-200/80 flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">New Lead Intake & Buyer Routing</h3>
+              <p class="text-[11px] text-slate-500 font-medium">Duplicate phone numbers are blocked per selected buyer while allowed across other buyers</p>
+            </div>
+            <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100/80 text-blue-700 border border-blue-200/80">
+              Smart Dup Guard
+            </span>
+          </div>
+
+          <div class="p-6 sm:p-7">
+            <div id="createDupNotice" class="hidden mb-5 rounded-2xl border p-4 transition-all"></div>
+
+            <form id="createLeadForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">State *</label>
-                  <input id="cState" required maxlength="2" placeholder="TX" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm uppercase" />
+                  <label class="block text-xs font-bold text-slate-700 mb-1">First Name *</label>
+                  <input id="cFirstName" required placeholder="e.g. John" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Zip Code *</label>
-                  <input id="cZip" required placeholder="75201" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Last Name *</label>
+                  <input id="cLastName" required placeholder="e.g. Miller" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Agent Name *</label>
+                  <input id="cAgentName" required value="${defaultAgentName}" placeholder="Enter agent's full name"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-blue-200 bg-blue-50/40 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
+                  <input id="cPhone" required placeholder="10-digit US phone" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Date of Birth *</label>
+                  <input id="cDob" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                  <input id="cEmail" type="email" placeholder="customer@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
+                </div>
+
+                <!-- SELECTABLE BUYER LIST -->
+                <div class="sm:col-span-2 bg-slate-50/90 border border-slate-200/90 rounded-2xl p-4 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <label for="cBuyerList" class="text-xs font-extrabold text-slate-800">Select Buyer *</label>
+                    <span id="selectedBuyerVerticalBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                      ${activeBuyers[0]?.vertical || "General"}
+                    </span>
+                  </div>
+                  <select id="cBuyerList" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition">
+                    ${activeBuyers.map(b => `<option value="${b.name}" data-vertical="${b.vertical}">${b.name} — ${b.vertical}</option>`).join("")}
+                  </select>
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Street Address *</label>
+                  <input id="cAddress" required placeholder="123 Main Street" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">City *</label>
+                  <input id="cCity" required placeholder="Dallas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">State *</label>
+                    <input id="cState" required maxlength="2" placeholder="TX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Zip Code *</label>
+                    <input id="cZip" required placeholder="75201" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Initial Status</label>
+                  <select id="cStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition">
+                    <option value="Pending">Pending</option>
+                    <option value="Quoted">Quoted</option>
+                    <option value="Rejected">Rejected</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Comments / Transfer Notes</label>
+                  <textarea id="cComments" rows="2" placeholder="Add campaign or transfer details..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 transition"></textarea>
                 </div>
               </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Initial Status</label>
-                <select id="cStatus" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                  <option value="Pending">Pending</option>
-                  <option value="Quoted">Quoted</option>
-                  <option value="Rejected">Rejected</option>
-                </select>
+              <div class="pt-2 flex justify-end">
+                <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition">
+                  Submit & Route Lead
+                </button>
               </div>
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-bold text-slate-700 mb-1">Comments / Transfer Notes</label>
-                <textarea id="cComments" rows="2" placeholder="Add campaign or transfer details..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-              </div>
-            </div>
-            <div class="pt-2 flex justify-end">
-              <button type="submit" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow">
-                Submit & Route Lead
-              </button>
-            </div>
-          </form>
+            </form>
+          </div>
         </div>
       `;
 
+      const phoneInput = document.getElementById("cPhone");
+      const buyerSelect = document.getElementById("cBuyerList");
+      const verticalBadge = document.getElementById("selectedBuyerVerticalBadge");
+      const dupNotice = document.getElementById("createDupNotice");
+
+      function syncBuyerVerticalPill() {
+        const opt = buyerSelect.options[buyerSelect.selectedIndex];
+        verticalBadge.textContent = opt?.dataset?.vertical || "General";
+      }
+
+      function refreshSelectiveDupPreview() {
+        const chosenBuyer = buyerSelect.value;
+        const { blockedBuyers, otherBuyerMatches } = evaluateSelectiveBuyerDuplicates(phoneInput.value, [chosenBuyer]);
+
+        if (blockedBuyers.length) {
+          const hit = blockedBuyers[0].lead;
+          dupNotice.className = "mb-5 rounded-2xl border bg-gradient-to-r from-rose-50 to-red-50/70 border-rose-200/90 p-4 shadow-2xs";
+          dupNotice.innerHTML = `
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-600 text-white text-xs font-extrabold">!</span>
+              <div class="space-y-1 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-extrabold text-rose-900">Duplicate Lead Blocked</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">${chosenBuyer}</span>
+                </div>
+                <p class="text-rose-800 font-medium">
+                  Phone already exists under <strong class="font-bold">${hit.id}</strong> (${hit.firstName} ${hit.lastName} • <span class="underline">${hit.status}</span>). Pick another buyer from the list to submit.
+                </p>
+              </div>
+            </div>
+          `;
+          dupNotice.classList.remove("hidden");
+        } else if (otherBuyerMatches.length) {
+          const chips = otherBuyerMatches
+            .map(m => `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-white/90 text-amber-900 border border-amber-200">${m.buyer} • ${m.id} (${m.status})</span>`)
+            .join(" ");
+          dupNotice.className = "mb-5 rounded-2xl border bg-gradient-to-r from-amber-50 to-yellow-50/70 border-amber-200/90 p-4 shadow-2xs";
+          dupNotice.innerHTML = `
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white text-xs font-extrabold">i</span>
+              <div class="space-y-1.5 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-extrabold text-amber-950">Cross-Buyer Match Detected — Routing Allowed</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Eligible for ${chosenBuyer}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">${chips}</div>
+              </div>
+            </div>
+          `;
+          dupNotice.classList.remove("hidden");
+        } else {
+          dupNotice.classList.add("hidden");
+        }
+      }
+
+      phoneInput.addEventListener("input", refreshSelectiveDupPreview);
+      buyerSelect.addEventListener("change", () => {
+        syncBuyerVerticalPill();
+        refreshSelectiveDupPreview();
+      });
+
       document.getElementById("createLeadForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const phoneClean = normalizePhone(document.getElementById("cPhone").value);
-        const buyerName = document.getElementById("cBuyer").value;
-
-        // Per-buyer duplicate phone check (same lead allowed for DIFFERENT buyers)
-        const duplicate = appState.leads.find(
-          l => normalizePhone(l.phone) === phoneClean && l.buyer === buyerName
-        );
-        if (duplicate) {
-          showToast(`Duplicate blocked: Phone ${phoneClean} was already submitted to ${buyerName} (${duplicate.id}).`, "rose");
+        const buyerName = buyerSelect.value;
+        if (!buyerName) {
+          showToast("Please select a buyer from the list.", "rose");
           return;
         }
 
+        const phoneClean = normalizePhone(phoneInput.value);
+        const { blockedBuyers } = evaluateSelectiveBuyerDuplicates(phoneClean, [buyerName]);
+        if (blockedBuyers.length) {
+          const hit = blockedBuyers[0].lead;
+          showToast(`Duplicate blocked: Phone ${phoneClean} is already assigned to ${buyerName} (${hit.id}).`, "rose");
+          return;
+        }
+
+        const agentNameVal = document.getElementById("cAgentName").value.trim() || defaultAgentName;
+        const leadId = "L-" + (1000 + appState.leads.length + 1);
         const newLead = {
-          id: "L-" + (1000 + appState.leads.length + 1),
+          id: leadId,
           firstName: document.getElementById("cFirstName").value.trim(),
           lastName: document.getElementById("cLastName").value.trim(),
+          agentName: agentNameVal,
           phone: phoneClean,
           dob: document.getElementById("cDob").value,
           email: document.getElementById("cEmail").value.trim(),
@@ -620,13 +768,17 @@
           comments: document.getElementById("cComments").value.trim(),
           createdBy: currentUser.email,
           createdAt: new Date().toISOString().slice(0, 16).replace("T", " "),
-          adminOverride: false
+          adminOverride: false,
+          adminOverrideComment: ""
         };
 
         appState.leads.unshift(newLead);
         await persistState();
-        showToast(`Lead ${newLead.id} (${newLead.firstName} ${newLead.lastName}) routed to ${buyerName}.`);
+        showToast(`Lead ${leadId} routed to ${buyerName} (Agent: ${agentNameVal}).`);
         e.target.reset();
+        document.getElementById("cAgentName").value = defaultAgentName;
+        syncBuyerVerticalPill();
+        dupNotice.classList.add("hidden");
       });
     }
 
@@ -640,32 +792,33 @@
       container.innerHTML = `
         <div class="space-y-6">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <div class="text-xs font-bold uppercase text-slate-400">Total Routed Leads</div>
-              <div class="text-3xl font-extrabold text-slate-900 mt-1">${total}</div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Routed Leads</div>
+              <div class="text-3xl font-extrabold text-slate-900 mt-1.5">${total}</div>
             </div>
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <div class="text-xs font-bold uppercase text-emerald-600">Quoted Leads</div>
-              <div class="text-3xl font-extrabold text-emerald-600 mt-1">${quoted}</div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Quoted Leads</div>
+              <div class="text-3xl font-extrabold text-emerald-600 mt-1.5">${quoted}</div>
             </div>
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <div class="text-xs font-bold uppercase text-amber-600">Pending Review</div>
-              <div class="text-3xl font-extrabold text-amber-600 mt-1">${pending}</div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-600">Pending Review</div>
+              <div class="text-3xl font-extrabold text-amber-600 mt-1.5">${pending}</div>
             </div>
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <div class="text-xs font-bold uppercase text-rose-600">Rejected Leads</div>
-              <div class="text-3xl font-extrabold text-rose-600 mt-1">${rejected}</div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+              <div class="text-xs font-bold uppercase tracking-wider text-rose-600">Rejected Leads</div>
+              <div class="text-3xl font-extrabold text-rose-600 mt-1.5">${rejected}</div>
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6">
             <h3 class="text-sm font-extrabold text-slate-900 mb-4">Recent Lead Activity</h3>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
                 <thead>
-                  <tr class="border-b border-slate-200 text-slate-500 uppercase">
+                  <tr class="border-b border-slate-200 text-slate-400 uppercase tracking-wider">
                     <th class="py-2.5 pr-4">Lead ID</th>
                     <th class="py-2.5 pr-4">Customer</th>
+                    <th class="py-2.5 pr-4">Agent</th>
                     <th class="py-2.5 pr-4">Phone</th>
                     <th class="py-2.5 pr-4">Buyer</th>
                     <th class="py-2.5 pr-4">Status</th>
@@ -674,11 +827,12 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                   ${appState.leads.slice(0, 8).map(l => `
-                    <tr>
-                      <td class="py-3 pr-4 font-bold text-slate-800">${l.id}</td>
-                      <td class="py-3 pr-4 font-semibold">${l.firstName} ${l.lastName}</td>
+                    <tr class="hover:bg-slate-50/70">
+                      <td class="py-3 pr-4 font-bold text-slate-900">${l.id}</td>
+                      <td class="py-3 pr-4 font-semibold text-slate-800">${l.firstName} ${l.lastName}</td>
+                      <td class="py-3 pr-4 text-slate-600 font-medium">${l.agentName || l.createdBy}</td>
                       <td class="py-3 pr-4 font-mono">${l.phone}</td>
-                      <td class="py-3 pr-4">${l.buyer}</td>
+                      <td class="py-3 pr-4 font-semibold">${l.buyer}</td>
                       <td class="py-3 pr-4">${statusPill(l.status)}</td>
                       <td class="py-3 text-slate-500">${l.createdAt}</td>
                     </tr>
@@ -700,7 +854,7 @@
         const r = bLeads.filter(l => l.status === "Rejected").length;
         const rate = bLeads.length ? Math.round((q / bLeads.length) * 100) : 0;
         return `
-          <tr>
+          <tr class="hover:bg-slate-50/70">
             <td class="py-3.5 pr-4 font-bold text-slate-900">${b.name}</td>
             <td class="py-3.5 pr-4 text-slate-500">${b.vertical}</td>
             <td class="py-3.5 pr-4 font-bold">${bLeads.length}</td>
@@ -713,12 +867,12 @@
       }).join("");
 
       container.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6">
           <h3 class="text-sm font-extrabold text-slate-900 mb-4">Buyer Conversion & Disposition Report</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead>
-                <tr class="border-b border-slate-200 text-slate-500 uppercase">
+                <tr class="border-b border-slate-200 text-slate-400 uppercase tracking-wider">
                   <th class="py-2.5 pr-4">Buyer</th>
                   <th class="py-2.5 pr-4">Vertical</th>
                   <th class="py-2.5 pr-4">Total</th>
@@ -739,70 +893,76 @@
     function renderLeadsTable(container, statusFilter) {
       const isAdmin = currentUser.role === "admin";
       let filtered = appState.leads;
-      if (statusFilter !== "ALL") {
-        filtered = filtered.filter(l => l.status === statusFilter);
-      }
-      if (buyerFilter !== "ALL") {
-        filtered = filtered.filter(l => l.buyer === buyerFilter);
-      }
+      if (statusFilter !== "ALL") filtered = filtered.filter(l => l.status === statusFilter);
+      if (buyerFilter !== "ALL") filtered = filtered.filter(l => l.buyer === buyerFilter);
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         filtered = filtered.filter(l =>
-          `${l.id} ${l.firstName} ${l.lastName} ${l.phone} ${l.buyer} ${l.city} ${l.state}`.toLowerCase().includes(q)
+          `${l.id} ${l.firstName} ${l.lastName} ${l.agentName || ""} ${l.phone} ${l.buyer} ${l.city} ${l.state} ${l.adminOverrideComment || ""}`.toLowerCase().includes(q)
         );
       }
 
       container.innerHTML = `
         <div class="space-y-4">
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap gap-3 items-center justify-between">
-            <input id="leadSearchInput" value="${searchQuery}" placeholder="Search name, phone, ID, city..."
-              class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs w-full sm:w-72" />
-            <select id="leadBuyerFilter" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm flex flex-wrap gap-3 items-center justify-between">
+            <input id="leadSearchInput" value="${searchQuery}" placeholder="Search name, agent, phone, ID, city..."
+              class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs w-full sm:w-80 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            <select id="leadBuyerFilter" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
               <option value="ALL">All Buyers</option>
               ${appState.buyers.map(b => `<option value="${b.name}" ${buyerFilter === b.name ? "selected" : ""}>${b.name}</option>`).join("")}
             </select>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider">
                   <tr>
                     <th class="py-3 px-4">ID</th>
-                    <th class="py-3 px-4">Customer</th>
+                    <th class="py-3 px-4">Customer & Agent</th>
                     <th class="py-3 px-4">Phone & DOB</th>
                     <th class="py-3 px-4">Location</th>
                     <th class="py-3 px-4">Buyer</th>
                     <th class="py-3 px-4">Status</th>
-                    <th class="py-3 px-4">Comments</th>
+                    <th class="py-3 px-4">Comments & Override Notes</th>
                     <th class="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                   ${filtered.length ? filtered.map(l => {
                     const lockedForAgent = !isAdmin && l.status === "Rejected" && !l.adminOverride;
+                    const phoneCount = appState.leads.filter(x => normalizePhone(x.phone) === normalizePhone(l.phone)).length;
                     return `
-                      <tr class="hover:bg-slate-50/70">
-                        <td class="py-3 px-4 font-bold text-slate-900">${l.id}</td>
+                      <tr class="hover:bg-slate-50/70 transition">
+                        <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">${l.id}</td>
                         <td class="py-3 px-4">
                           <div class="font-bold text-slate-900">${l.firstName} ${l.lastName}</div>
-                          <div class="text-[11px] text-slate-400">${l.email || "—"}</div>
+                          <div class="text-[11px] text-blue-700 font-semibold">Agent: ${l.agentName || l.createdBy}</div>
                         </td>
                         <td class="py-3 px-4">
-                          <div class="font-mono font-semibold">${l.phone}</div>
+                          <div class="font-mono font-semibold flex items-center gap-1.5">
+                            <span>${l.phone}</span>
+                            ${phoneCount > 1 ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-sans font-bold">${phoneCount}x</span>` : ""}
+                          </div>
                           <div class="text-[11px] text-slate-400">DOB: ${l.dob || "—"}</div>
                         </td>
                         <td class="py-3 px-4 text-slate-600">${l.address}, ${l.city}, ${l.state} ${l.zip}</td>
-                        <td class="py-3 px-4 font-semibold">${l.buyer}</td>
-                        <td class="py-3 px-4">${statusPill(l.status)}</td>
-                        <td class="py-3 px-4 text-slate-600 max-w-xs truncate" title="${l.comments || ""}">${l.comments || "—"}</td>
+                        <td class="py-3 px-4 font-semibold text-slate-800">${l.buyer}</td>
+                        <td class="py-3 px-4 whitespace-nowrap">
+                          ${statusPill(l.status)}
+                          ${l.adminOverride ? `<div class="mt-1"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Override Active</span></div>` : ""}
+                        </td>
+                        <td class="py-3 px-4 text-slate-600 max-w-xs">
+                          <div class="truncate" title="${l.comments || ""}">${l.comments || "—"}</div>
+                          ${l.adminOverrideComment ? `<div class="mt-1 text-[11px] text-indigo-800 bg-indigo-50/80 border border-indigo-100 rounded-lg px-2 py-1 truncate" title="${l.adminOverrideComment}"><strong>Override:</strong> ${l.adminOverrideComment}</div>` : ""}
+                        </td>
                         <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
                           ${lockedForAgent
                             ? `<span class="text-[11px] font-semibold text-slate-400">Locked</span>`
-                            : `<button onclick="openEditModal('${l.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-bold">Edit</button>`
+                            : `<button onclick="openEditModal('${l.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-bold transition">Edit</button>`
                           }
                           ${isAdmin
-                            ? `<button onclick="deleteLead('${l.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold">Delete</button>`
+                            ? `<button onclick="deleteLead('${l.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold transition">Delete</button>`
                             : ""
                           }
                         </td>
@@ -832,19 +992,19 @@
       container.innerHTML = `
         <div class="space-y-6 max-w-4xl">
           ${isAdmin ? `
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
               <h3 class="text-sm font-extrabold text-slate-900 mb-3">Add New Buyer</h3>
               <form id="addBuyerForm" class="flex flex-wrap gap-3">
                 <input id="newBuyerName" required placeholder="Buyer Company Name" class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs" />
                 <input id="newBuyerVertical" required placeholder="Vertical (e.g. Auto Insurance)" class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs" />
-                <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Add Buyer</button>
+                <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm">Add Buyer</button>
               </form>
             </div>
           ` : ""}
 
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
             <table class="w-full text-left text-xs">
-              <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider">
                 <tr>
                   <th class="py-3 px-4">Buyer Name</th>
                   <th class="py-3 px-4">Campaign Vertical</th>
@@ -854,11 +1014,11 @@
               </thead>
               <tbody class="divide-y divide-slate-100">
                 ${appState.buyers.map(b => `
-                  <tr>
+                  <tr class="hover:bg-slate-50/70">
                     <td class="py-3.5 px-4 font-bold text-slate-900">${b.name}</td>
                     <td class="py-3.5 px-4 text-slate-600">${b.vertical}</td>
                     <td class="py-3.5 px-4">
-                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${b.active ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}">
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${b.active ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-slate-100 text-slate-500 border border-slate-200"}">
                         ${b.active ? "Active" : "Paused"}
                       </span>
                     </td>
@@ -896,32 +1056,32 @@
       const c = appState.credentials;
       container.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl">
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm">
             <h3 class="text-sm font-extrabold text-slate-900 mb-4">Manage CRM Login Credentials</h3>
             <form id="credsForm" class="space-y-3 text-xs">
               <div>
                 <label class="block font-bold text-slate-600 mb-1">Admin Email</label>
-                <input id="setAdminEmail" value="${c.adminEmail}" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                <input id="setAdminEmail" value="${c.adminEmail}" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300" />
               </div>
               <div>
                 <label class="block font-bold text-slate-600 mb-1">Admin Password</label>
-                <input id="setAdminPass" value="${c.adminPass}" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                <input id="setAdminPass" value="${c.adminPass}" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300" />
               </div>
               <div>
                 <label class="block font-bold text-slate-600 mb-1">Agent Email</label>
-                <input id="setAgentEmail" value="${c.agentEmail}" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                <input id="setAgentEmail" value="${c.agentEmail}" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300" />
               </div>
               <div>
                 <label class="block font-bold text-slate-600 mb-1">Agent Password</label>
-                <input id="setAgentPass" value="${c.agentPass}" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                <input id="setAgentPass" value="${c.agentPass}" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300" />
               </div>
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-sm">
                 Save Credentials
               </button>
             </form>
           </div>
 
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
             <h3 class="text-sm font-extrabold text-slate-900">JSON Backup & Restore</h3>
             <p class="text-xs text-slate-500">Download a snapshot of all leads, buyers, and settings or restore from a backup file.</p>
             <div class="flex flex-wrap gap-3">
@@ -977,6 +1137,28 @@
     }
 
     // ---------- LEAD & BUYER ACTIONS ----------
+    function updateEditDupAlert() {
+      const leadId = document.getElementById("editLeadId").value;
+      const phoneVal = document.getElementById("editPhone").value;
+      const buyerVal = document.getElementById("editBuyer").value;
+      const alertBox = document.getElementById("editDupAlert");
+      const { blockedBuyers, otherBuyerMatches } = evaluateSelectiveBuyerDuplicates(phoneVal, [buyerVal], leadId);
+
+      if (blockedBuyers.length) {
+        const hit = blockedBuyers[0].lead;
+        alertBox.className = "text-xs font-semibold px-3.5 py-2.5 rounded-xl border bg-rose-50 text-rose-800 border-rose-200";
+        alertBox.textContent = `Duplicate for ${buyerVal}: Phone already exists on ${hit.id} (${hit.firstName} ${hit.lastName}, ${hit.status}).`;
+        alertBox.classList.remove("hidden");
+      } else if (otherBuyerMatches.length) {
+        const info = otherBuyerMatches.map(m => `${m.buyer} [${m.id} - ${m.status}]`).join(", ");
+        alertBox.className = "text-xs font-semibold px-3.5 py-2.5 rounded-xl border bg-amber-50 text-amber-800 border-amber-200";
+        alertBox.textContent = `Note: Phone exists on other buyer(s): ${info}. Allowed for ${buyerVal}.`;
+        alertBox.classList.remove("hidden");
+      } else {
+        alertBox.classList.add("hidden");
+      }
+    }
+
     window.openEditModal = function (id) {
       const lead = appState.leads.find(l => l.id === id);
       if (!lead) return;
@@ -985,6 +1167,7 @@
       document.getElementById("editLeadId").value = lead.id;
       document.getElementById("editFirstName").value = lead.firstName;
       document.getElementById("editLastName").value = lead.lastName;
+      document.getElementById("editAgentName").value = lead.agentName || lead.createdBy || "";
       document.getElementById("editPhone").value = lead.phone;
       document.getElementById("editDob").value = lead.dob || "";
       document.getElementById("editEmail").value = lead.email || "";
@@ -1000,17 +1183,21 @@
         `<option value="${b.name}" ${b.name === lead.buyer ? "selected" : ""}>${b.name}</option>`
       ).join("");
 
-      const overrideBox = document.getElementById("adminOverrideBox");
+      const overridePanel = document.getElementById("adminOverridePanel");
       if (isAdmin) {
-        overrideBox.classList.remove("hidden");
+        overridePanel.classList.remove("hidden");
         document.getElementById("editAdminOverride").checked = !!lead.adminOverride;
+        document.getElementById("editAdminOverrideComment").value = lead.adminOverrideComment || "";
       } else {
-        overrideBox.classList.add("hidden");
+        overridePanel.classList.add("hidden");
       }
 
+      updateEditDupAlert();
       document.getElementById("editModal").classList.remove("hidden");
     };
 
+    document.getElementById("editPhone").addEventListener("input", updateEditDupAlert);
+    document.getElementById("editBuyer").addEventListener("change", updateEditDupAlert);
     document.getElementById("closeModalBtn").onclick = () => document.getElementById("editModal").classList.add("hidden");
     document.getElementById("cancelModalBtn").onclick = () => document.getElementById("editModal").classList.add("hidden");
 
@@ -1022,16 +1209,18 @@
 
       const phoneClean = normalizePhone(document.getElementById("editPhone").value);
       const buyerName = document.getElementById("editBuyer").value;
-      const dup = appState.leads.find(l => l.id !== id && normalizePhone(l.phone) === phoneClean && l.buyer === buyerName);
-      if (dup) {
-        showToast(`Duplicate blocked: Phone ${phoneClean} already exists under ${buyerName}.`, "rose");
+      const { blockedBuyers } = evaluateSelectiveBuyerDuplicates(phoneClean, [buyerName], id);
+      if (blockedBuyers.length) {
+        showToast(`Duplicate blocked: Phone ${phoneClean} already exists under ${buyerName} (${blockedBuyers[0].lead.id}).`, "rose");
         return;
       }
 
+      const isAdmin = currentUser.role === "admin";
       appState.leads[idx] = {
         ...appState.leads[idx],
         firstName: document.getElementById("editFirstName").value.trim(),
         lastName: document.getElementById("editLastName").value.trim(),
+        agentName: document.getElementById("editAgentName").value.trim() || appState.leads[idx].agentName,
         phone: phoneClean,
         dob: document.getElementById("editDob").value,
         email: document.getElementById("editEmail").value.trim(),
@@ -1042,9 +1231,8 @@
         buyer: buyerName,
         status: document.getElementById("editStatus").value,
         comments: document.getElementById("editComments").value.trim(),
-        adminOverride: currentUser.role === "admin"
-          ? document.getElementById("editAdminOverride").checked
-          : appState.leads[idx].adminOverride
+        adminOverride: isAdmin ? document.getElementById("editAdminOverride").checked : appState.leads[idx].adminOverride,
+        adminOverrideComment: isAdmin ? document.getElementById("editAdminOverrideComment").value.trim() : (appState.leads[idx].adminOverrideComment || "")
       };
 
       document.getElementById("editModal").classList.add("hidden");
@@ -1089,11 +1277,10 @@
       renderApp();
     };
 
-    // CSV EXPORT
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const headers = ["ID", "First Name", "Last Name", "Phone", "DOB", "Email", "Address", "City", "State", "Zip", "Buyer", "Status", "Comments", "Created At"];
+      const headers = ["ID", "First Name", "Last Name", "Agent Name", "Phone", "DOB", "Email", "Address", "City", "State", "Zip", "Buyer", "Status", "Comments", "Admin Override", "Admin Override Comment", "Created At"];
       const rows = appState.leads.map(l =>
-        [l.id, l.firstName, l.lastName, l.phone, l.dob, l.email, l.address, l.city, l.state, l.zip, l.buyer, l.status, l.comments, l.createdAt]
+        [l.id, l.firstName, l.lastName, l.agentName || "", l.phone, l.dob, l.email, l.address, l.city, l.state, l.zip, l.buyer, l.status, l.comments, l.adminOverride ? "Yes" : "No", l.adminOverrideComment || "", l.createdAt]
           .map(v => `"${String(v || "").replace(/"/g, '""')}"`)
           .join(",")
       );
@@ -1111,7 +1298,6 @@
       return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Pending</span>`;
     }
 
-    // Boot Cloud + Session Engine
     initSupabaseCloud();
   </script>
 </body>
